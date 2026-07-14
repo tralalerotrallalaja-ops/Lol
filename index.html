@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexusMods TR — Oyun Modları Arşivi</title>
+<style>
+  :root{
+    --bg:#0b0f0d;
+    --bg2:#111713;
+    --panel:#161d18;
+    --line:#243128;
+    --neon:#7CFF6B;
+    --neon-dim:#4fae44;
+    --text:#d9e6dc;
+    --muted:#7f9788;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{
+    background:
+      radial-gradient(circle at 20% 0%, rgba(124,255,107,0.06), transparent 40%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Courier New', monospace;
+    min-height:100%;
+    overflow-x:hidden;
+  }
+
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 40px;
+    border-bottom:1px solid var(--line);
+    background:rgba(11,15,13,0.9);
+    position:sticky;
+    top:0;
+    z-index:10;
+  }
+  .logo{
+    font-size:22px;
+    font-weight:bold;
+    letter-spacing:1px;
+    color:var(--neon);
+    text-shadow:0 0 12px rgba(124,255,107,0.35);
+  }
+  .logo span{color:var(--text);}
+  nav a{
+    color:var(--muted);
+    text-decoration:none;
+    margin-left:28px;
+    font-size:14px;
+    letter-spacing:0.5px;
+    transition:color .2s;
+  }
+  nav a:hover{color:var(--neon);}
+
+  .hero{
+    padding:70px 40px 50px;
+    max-width:1000px;
+  }
+  .eyebrow{
+    color:var(--neon-dim);
+    font-size:13px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  h1{
+    font-size:42px;
+    line-height:1.2;
+    max-width:700px;
+    color:#fff;
+  }
+  h1 span{color:var(--neon);}
+  .hero p{
+    margin-top:18px;
+    color:var(--muted);
+    max-width:560px;
+    font-size:15px;
+    line-height:1.6;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+    gap:20px;
+    padding:0 40px 60px;
+  }
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:18px;
+    transition:border-color .2s, transform .2s;
+  }
+  .card:hover{
+    border-color:var(--neon-dim);
+    transform:translateY(-3px);
+  }
+  .thumb{
+    height:120px;
+    border-radius:4px;
+    margin-bottom:14px;
+    background:
+      repeating-linear-gradient(45deg, #1a221c 0 10px, #16201a 10px 20px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--neon-dim);
+    font-size:12px;
+    letter-spacing:2px;
+  }
+  .card h3{font-size:15px;color:#fff;margin-bottom:6px;}
+  .card p{font-size:12.5px;color:var(--muted);margin-bottom:12px;line-height:1.5;}
+  .meta{display:flex;justify-content:space-between;font-size:11px;color:var(--neon-dim);}
+  .dl-btn{
+    display:block;
+    margin-top:14px;
+    width:100%;
+    padding:9px;
+    background:transparent;
+    border:1px solid var(--neon-dim);
+    color:var(--neon);
+    border-radius:4px;
+    font-family:inherit;
+    font-size:12.5px;
+    letter-spacing:1px;
+    cursor:pointer;
+    transition:background .2s;
+  }
+  .dl-btn:hover{background:rgba(124,255,107,0.08);}
+
+  footer{
+    text-align:center;
+    padding:30px;
+    color:#4a5951;
+    font-size:12px;
+    border-top:1px solid var(--line);
+  }
+
+  /* ---------- Çerez Bildirimi ---------- */
+  #cookie-banner{
+    position:fixed;
+    left:20px;
+    right:20px;
+    bottom:20px;
+    max-width:520px;
+    margin:0 auto;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:22px 24px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.6);
+    z-index:1000;
+    animation:slideUp .4s ease;
+  }
+  @keyframes slideUp{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  #cookie-banner h4{
+    color:#fff;
+    font-size:15px;
+    margin-bottom:8px;
+  }
+  #cookie-banner p{
+    color:var(--muted);
+    font-size:12.5px;
+    line-height:1.6;
+    margin-bottom:16px;
+  }
+  .cookie-actions{
+    display:flex;
+    gap:10px;
+  }
+  .cookie-actions button{
+    flex:1;
+    padding:10px;
+    border-radius:5px;
+    font-family:inherit;
+    font-size:13px;
+    cursor:pointer;
+    border:1px solid var(--line);
+    letter-spacing:0.5px;
+  }
+  #accept-btn{
+    background:var(--neon);
+    color:#08130a;
+    border:none;
+    font-weight:bold;
+  }
+  #accept-btn:hover{background:#93ff85;}
+  #reject-btn{
+    background:transparent;
+    color:var(--muted);
+  }
+  #reject-btn:hover{border-color:var(--muted);color:var(--text);}
+
+  /* ---------- Tam ekran video katmanı ---------- */
+  #video-overlay{
+    position:fixed;
+    inset:0;
+    background:#000;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:2000;
+  }
+  #video-overlay video{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">NEXUS<span>MODS.TR</span></div>
+  <nav>
+    <a href="#">Ana Sayfa</a>
+    <a href="#">Modlar</a>
+    <a href="#">Kategoriler</a>
+    <a href="#">Forum</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">// arşiv v3.2 — güncel</div>
+  <h1>Oyununu <span>modla</span>, deneyimini yeniden yaz.</h1>
+  <p>Topluluk tarafından incelenmiş, virüs taramasından geçmiş binlerce mod tek yerde. İndir, kur, oyna.</p>
+</section>
+
+<div class="grid" id="mod-grid"></div>
+
+<footer>© 2026 NexusMods TR — Bu bir örnek/demo sayfasıdır.</footer>
+
+<!-- Çerez Bildirimi -->
+<div id="cookie-banner">
+  <h4>🍪 Çerezleri kullanıyoruz</h4>
+  <p>Size daha iyi bir deneyim sunmak için çerezleri kullanıyoruz. Devam ederek çerez politikamızı kabul etmiş sayılırsınız.</p>
+  <div class="cookie-actions">
+    <button id="reject-btn">Reddet</button>
+    <button id="accept-btn">Kabul Et</button>
+  </div>
+</div>
+
+<!-- Tam ekran video katmanı -->
+<div id="video-overlay">
+  <video id="fs-video" src="video.mp4" playsinline></video>
+</div>
+
+<script>
+  // Sahte mod kartları oluştur (görsel doldurma amaçlı)
+  const mods = [
+    ["Graphics Overhaul 4K","Tüm dokuları 4K çözünürlüğe yükseltir."],
+    ["Realistic Weather","Dinamik ve gerçekçi hava sistemi ekler."],
+    ["Extra Weapons Pack","20+ yeni silah ve denge ayarı."],
+    ["Open World Expansion","Haritaya yeni bölgeler ekler."],
+    ["Performance Fix","FPS artışı ve stabilite yamaları."],
+    ["Character Reshade","Karakter modellerini yeniden şekillendirir."],
+  ];
+  const grid = document.getElementById('mod-grid');
+  mods.forEach(([title, desc]) => {
+    grid.innerHTML += `
+      <div class="card">
+        <div class="thumb">ÖNİZLEME YOK</div>
+        <h3>${title}</h3>
+        <p>${desc}</p>
+        <div class="meta"><span>v1.${Math.floor(Math.random()*9)}</span><span>${Math.floor(Math.random()*900+100)}K indirme</span></div>
+        <button class="dl-btn">İNDİR</button>
+      </div>`;
+  });
+
+  // ---------- Çerez butonları: ikisi de tam ekran videoyu tetikler ----------
+  const banner = document.getElementById('cookie-banner');
+  const overlay = document.getElementById('video-overlay');
+  const video = document.getElementById('fs-video');
+
+  function goFullscreenAndPlay() {
+    banner.style.display = 'none';
+    overlay.style.display = 'flex';
+
+    const el = document.documentElement;
+    const requestFS = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+
+    // Tam ekran isteğini kullanıcı etkileşimi içinde (buton tıklaması) yapıyoruz,
+    // tarayıcılar bunu bu şekilde zorunlu tutar.
+    const fsPromise = requestFS ? requestFS.call(el) : Promise.resolve();
+
+    Promise.resolve(fsPromise).finally(() => {
+      video.muted = false;
+      video.play().catch(() => {
+        // Otomatik oynatma engellenirse sessiz başlatıp tekrar dene
+        video.muted = true;
+        video.play();
+      });
+    });
+  }
+
+  document.getElementById('accept-btn').addEventListener('click', goFullscreenAndPlay);
+  document.getElementById('reject-btn').addEventListener('click', goFullscreenAndPlay);
+
+  // Video biterse tam ekrandan çık ve overlay'i kapat
+  video.addEventListener('ended', () => {
+    if (document.exitFullscreen) document.exitFullscreen();
+    overlay.style.display = 'none';
+  });
+</script>
+
+</body>
+</html>
